@@ -51,7 +51,10 @@ document.addEventListener("DOMContentLoaded", function () {
                 pickerImg.setAttribute("src", `images/${chip.getAttribute("data-img")}.jpg`);
                 pickerImg.setAttribute("alt", `${name} granules`);
                 pickerName.textContent = name;
-                const message = `Hello T. C. Textiles, I would like a sample of the ${name.toLowerCase()} rPP raffia granules.`;
+              const colourHindi = { "Blue": "नीला", "Black": "काला", "Grey": "ग्रे", "Light grey": "हल्का ग्रे", "Olive grey": "ऑलिव ग्रे" };
+                const message = language === "hi"
+                    ? `नमस्ते T. C. Textiles, मुझे ${colourHindi[name]} rPP raffia granules (दाने) का सैंपल चाहिए।`
+                    : `Hello T. C. Textiles, I would like a sample of the ${name.toLowerCase()} rPP raffia granules.`;
                 pickerBtn.setAttribute("href", `https://wa.me/917017065227?text=${encodeURIComponent(message)}`);
             });
         }
@@ -106,4 +109,28 @@ document.addEventListener("DOMContentLoaded", function () {
         setLanguage(next);
         location.reload();
     });
+    
+    // 6. WhatsApp messages go in Hindi when the site is in Hindi
+    if (language === "hi") {
+        const hindiMessages = {
+            "Hello T. C. Textiles, I would like to enquire about your rPP raffia grade granules.": "नमस्ते T. C. Textiles, मुझे आपके rPP raffia grade granules (दाने) के बारे में जानकारी चाहिए।",
+            "Hello T. C. Textiles, I would like to request a sample of your rPP raffia grade granules.": "नमस्ते T. C. Textiles, मुझे आपके rPP raffia grade granules (दाने) का सैंपल चाहिए।",
+            "Hello T. C. Textiles, please share the price and supply details for rPP raffia grade granules.": "नमस्ते T. C. Textiles, कृपया rPP raffia grade granules (दाने) का रेट और सप्लाई की जानकारी भेजें।",
+            "Hello T. C. Textiles, I would like a sample of the blue rPP raffia granules.": "नमस्ते T. C. Textiles, मुझे नीला rPP raffia granules (दाने) का सैंपल चाहिए।",
+            "Hello T. C. Textiles, I would like a sample of the black rPP raffia granules.": "नमस्ते T. C. Textiles, मुझे काला rPP raffia granules (दाने) का सैंपल चाहिए।",
+            "Hello T. C. Textiles, I would like a sample of the light grey rPP raffia granules.": "नमस्ते T. C. Textiles, मुझे हल्का ग्रे rPP raffia granules (दाने) का सैंपल चाहिए।",
+            "Hello T. C. Textiles, I would like a sample of the grey rPP raffia granules.": "नमस्ते T. C. Textiles, मुझे ग्रे rPP raffia granules (दाने) का सैंपल चाहिए।",
+            "Hello T. C. Textiles, I would like a sample of the olive grey rPP raffia granules.": "नमस्ते T. C. Textiles, मुझे ऑलिव ग्रे rPP raffia granules (दाने) का सैंपल चाहिए।",
+            "Hello T. C. Textiles, I would like to know about the mixed colour rPP raffia granules.": "नमस्ते T. C. Textiles, मुझे मिक्स कलर rPP raffia granules (दाने) के बारे में जानकारी चाहिए।",
+            "Hello T. C. Textiles, I need help choosing a colour of rPP raffia granules.": "नमस्ते T. C. Textiles, मुझे rPP raffia granules के लिए सही रंग चुनने में मदद चाहिए।"
+        };
+        const whatsappLinks = document.querySelectorAll('a[href^="https://wa.me/"]');
+        for (const link of whatsappLinks) {
+            const parts = link.getAttribute("href").split("?text=");
+            const hindi = hindiMessages[decodeURIComponent(parts[1])];
+            if (hindi) {
+                link.setAttribute("href", `${parts[0]}?text=${encodeURIComponent(hindi)}`);
+            }
+        }
+    }
 });
