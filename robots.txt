@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://devanshsangal64-max.github.io/tctextiles-granules/sitemap.xml
